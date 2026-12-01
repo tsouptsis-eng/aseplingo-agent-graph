@@ -1,0 +1,48 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__(<p>__start__</p>)
+	__error_handler__remove_cards(__error_handler__remove_cards)
+	remove_cards(remove_cards)
+	__error_handler__build(__error_handler__build)
+	build(build)
+	after_build(after_build)
+	__error_handler__qa_tester(__error_handler__qa_tester)
+	qa_tester(qa_tester)
+	qa_join(qa_join)
+	__error_handler__verifier(__error_handler__verifier)
+	verifier(verifier)
+	verify_join(verify_join)
+	__error_handler__fix_core(__error_handler__fix_core)
+	fix_core(fix_core)
+	after_core(after_core)
+	__error_handler__fix_group(__error_handler__fix_group)
+	fix_group(fix_group)
+	fix_join(fix_join)
+	next_round(next_round)
+	__error_handler__report(__error_handler__report)
+	report(report)
+	__end__(<p>__end__</p>)
+	__start__ --> remove_cards;
+	after_build -.-> qa_tester;
+	after_build -.-> report;
+	after_core -.-> fix_group;
+	after_core -.-> fix_join;
+	build --> after_build;
+	fix_core --> after_core;
+	fix_group --> fix_join;
+	fix_join -.-> next_round;
+	next_round --> build;
+	qa_join -.-> fix_core;
+	qa_join -.-> verifier;
+	qa_tester --> qa_join;
+	remove_cards -.-> build;
+	verifier --> verify_join;
+	verify_join -.-> fix_core;
+	report --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

@@ -1,0 +1,19 @@
+[project]
+name = "aseplingo-agent-graph"
+version = "0.1.0"
+description = "The ASEPlingo QA agent workflow as a LangGraph, showing what happens when one agent fails"
+readme = "README.md"
+authors = [
+    { name = "Sotirios Tsouptsis", email = "tsouptsis@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=1.2.24",
+]
+
+[project.scripts]
+aseplingo-graph = "aseplingo_agent_graph.scenarios:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
